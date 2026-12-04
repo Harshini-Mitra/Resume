@@ -49,7 +49,7 @@ My career drawn as a data model: roles, highlights, tools, skills, education and
 ![Projects page](docs/screenshots/projects.webp)
 
 - **[Airbnb prices, mapped and modelled](https://github.com/Harshini-Mitra/Airbnb)**: a LightGBM price model on about 69,000 Australian listings, with SHAP explaining what drives the price. [Live demo](https://harshini-mitra.github.io/Airbnb/)
-- **[Job Finder](https://github.com/Harshini-Mitra/Job-Finder)**: paste a resume and it ranks live job listings by how well they match, all in your browser.
+- **[Job Quest](https://github.com/Harshini-Mitra/Job-Finder)**: job hunting turned into a game. It reads your resume, estimates your ATS score and ranks live jobs from Australia, Europe and remote boards by fit, all in your browser. [Play it](https://harshini-mitra.github.io/Job-Finder/)
 
 ## Built with
 JavaScript, HTML and CSS (no framework) · [Chart.js](https://www.chartjs.org/) · SQLite via sql.js · Python and NumPy for the chatbot model · the Web Speech API for voice questions · GitHub Pages. I build with AI coding assistants (Claude Code) and ship every change through a branch and pull request.

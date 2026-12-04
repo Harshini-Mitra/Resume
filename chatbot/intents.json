@@ -1153,10 +1153,10 @@
     },
     {
       "id": "projects",
-      "answer": "I've got three projects on the go, and they're all live: 🏠 an Airbnb price model for Australia (LightGBM + SHAP), ✨ my interactive resume (the dashboard, a SQL version of me you can query, a game mode, and this chatbot), and 🔎 Job Finder, which matches a resume to live job listings. You can try them all from the Projects page on my dashboard.",
+      "answer": "I've got three projects on the go, and they're all live: 🏠 an Airbnb price model for Australia (LightGBM + SHAP), ✨ my interactive resume (the dashboard, a SQL version of me you can query, a game mode, and this chatbot), and 🎮 Job Quest, a job finder turned into a game that matches your resume to live jobs. You can try them all from the Projects page on my dashboard.",
       "follow": [
         "Tell me about the Airbnb project",
-        "Tell me about Job Finder",
+        "Tell me about Job Quest",
         "How does this chatbot work?"
       ],
       "patterns": [
@@ -1191,7 +1191,7 @@
       "id": "airbnb_project",
       "answer": "My Airbnb project asks what actually drives the price of an Australian Airbnb. I cleaned about 69,000 active listings across 11 regions and trained a LightGBM model that cuts the baseline's error by about 25% (R² of 0.79 on log price), using cross-validation grouped by host so the same host's listings can't leak between training and testing. SHAP shows the biggest price drivers are bedrooms, neighbourhood and property type. The live site has a scroll-driven map and a fair-price estimator: harshini-mitra.github.io/Airbnb",
       "follow": [
-        "Tell me about Job Finder",
+        "Tell me about Job Quest",
         "Do you know Python?",
         "What projects have you done?"
       ],
@@ -1225,7 +1225,7 @@
     },
     {
       "id": "job_finder",
-      "answer": "Job Finder is a resume-to-job matcher. You paste or upload a resume, it picks out your skills from a dictionary of around 150 skill and role terms, pulls live listings from a free public job board API, and ranks them by match %. It all runs in your browser, so your resume never leaves your device. Next up, I want to add Australian job sources.",
+      "answer": "Job Quest is my job finder, turned into a game 🎮 You load your resume, it picks out your skills (about 170 of them, weighted so hard skills count more), estimates your ATS score, and ranks live jobs from Australia, Europe and remote boards by how well you fit, with tips for tailoring your resume to each. You earn XP and achievements, and there are mini-games for practising resume wording and interview answers. It all runs in your browser, so your resume never leaves your device: harshini-mitra.github.io/Job-Finder",
       "follow": [
         "Tell me about the Airbnb project",
         "What projects have you done?"
@@ -1242,7 +1242,14 @@
         "job board api",
         "keyword matching project",
         "the job matching app",
-        "resume to job matcher"
+        "resume to job matcher",
+        "job quest",
+        "tell me about job quest",
+        "what is job quest",
+        "ats score",
+        "how does the ats score work",
+        "gamified job search",
+        "job hunting game"
       ],
       "tests": [
         "what's the job finder thing",
