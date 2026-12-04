@@ -203,6 +203,15 @@
     scroll();
   }
 
+  // some topics have several replies; rotate through them so repeats feel fresh
+  const used = {};
+  function pickAnswer(a){
+    if (!a.variants) return a.answer;
+    const k = a.variants[0];
+    used[k] = ((used[k] ?? Math.floor(Math.random() * a.variants.length)) + 1) % a.variants.length;
+    return a.variants[used[k]];
+  }
+
   let busy = false;
   function ask(question){
     question = question.trim();
@@ -219,7 +228,7 @@
       typing.remove();
       if (label) {
         const a = model.answers[label];
-        bubble(linkify(a.answer), 'bot');
+        bubble(linkify(pickAnswer(a)), 'bot');
         chips(a.follow);
         emit('answered', label);
       } else {
@@ -302,7 +311,7 @@
     const bytes = Uint8Array.from(atob(m.weights), c => c.charCodeAt(0));
     model = Object.assign({}, m, {W: new Int8Array(bytes.buffer)});
     // lets other parts of the page (e.g. the dashboard's Q&A visual) use the same model
-    const reply = q => { const {label, confidence} = classify(q); return label ? Object.assign({label, confidence}, model.answers[label]) : null; };
+    const reply = q => { const {label, confidence} = classify(q); return label ? Object.assign({label, confidence}, model.answers[label], {answer: pickAnswer(model.answers[label])}) : null; };
     window.ResumeChat = {ask, classify, reply, listen: Recognition ? listen : null, starters: model.starters};
     window.dispatchEvent(new Event('resumechat:ready'));
     if (mountId) greet();

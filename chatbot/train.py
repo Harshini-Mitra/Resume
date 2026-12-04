@@ -195,7 +195,7 @@ def main():
         "labels": labels, "scales": [round(float(s), 8) for s in scale],
         "bias": [round(float(v), 5) for v in b],
         "weights": base64.b64encode(q.tobytes()).decode(),
-        "answers": {it["id"]: {"answer": it["answer"], "follow": it.get("follow", [])} for it in intents},
+        "answers": {it["id"]: {"answer": it["answer"], "follow": it.get("follow", []), **({"variants": it["answers"]} if it.get("answers") else {})} for it in intents},
         "starters": data["starters"],
     }
     out = HERE / "model.js"
