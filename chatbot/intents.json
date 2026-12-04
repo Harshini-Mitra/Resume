@@ -1161,17 +1161,29 @@
         "how short are you",
         "whats your age",
         "are you in a relationship"
+      ],
+      "answers": [
+        "Haha, I'll keep this chat about work 😄 Ask me about my experience, skills, education or availability instead!",
+        "That's classified information 🕵️‍♀️ My work experience, though? Totally unclassified. Ask away!",
+        "Nice try 😏 This bot only spills the tea on dashboards, SQL and Python. Ask me about those!",
+        "I'm short on that info, but long on Power BI skills 😌 Want to hear about those instead?",
+        "My privacy settings say no 🔒 My resume settings say ask me about my skills, experience or availability!"
       ]
     },
     {
       "id": "silly",
-      "answer": "Ooh, I don't speak that dialect of tech yet 😂 But I'm fluent in Power BI, SQL and Python, so try me on those!",
+      "answer": "Gigglebytes? Sorry, I only measure in Power BI-tes 😌 Try asking me something real, like my SQL skills.",
       "answers": [
-        "Ooh, I don't speak that dialect of tech yet 😂 But I'm fluent in Power BI, SQL and Python, so try me on those!",
-        "Haha, that one's not in my dataset 😄 Want to ask about my dashboards or my experience instead?",
-        "My model just raised an eyebrow 🤨 I'm trained on Harshini's resume, not on gigglebytes. Ask me something about her work!",
-        "404: joke answer not found 😅 But I can tell you about my skills, projects or availability!",
-        "I'd query that if I could 😂 Try asking me about SQL, Python or what I built at Carvewing."
+        "Gigglebytes? Sorry, I only measure in Power BI-tes 😌 Try asking me something real, like my SQL skills.",
+        "I ran that through my model and it came back as SELECT * FROM nonsense 😂 0 rows returned. Ask me about my work instead!",
+        "404: joke answer not found. My dataset is 100% resume and 0% dingo dollars 🦘💸",
+        "I'm a data analyst, not a magician 🪄 …although I did make 60% of a manual process disappear once. Ask me about that!",
+        "My confidence score on that question is lower than my Valorant rank after a bad night 😭 Try 'What are your skills?'",
+        "Error: brain.exe has stopped working 🧠💥 Rebooting… OK, ask me about my experience, skills or availability!",
+        "That question just failed my data validation check ❌😂 Luckily I'm great at spotting bad data. Want to hear how?",
+        "I could answer that, but then I'd have to put it in a dashboard, and nobody wants a pie chart of gigglebytes 🥧📊",
+        "Wow. Bold question. Zero training data. Respect 🫡 Now ask me something I actually studied for!",
+        "Hold on, let me pivot table that… nope, still nonsense 😂 Ask me about Power BI, SQL or Python instead!"
       ],
       "follow": [
         "What are your skills?",
