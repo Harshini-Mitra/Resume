@@ -236,6 +236,16 @@
   .ctable a{color:var(--ink); text-decoration:none; border-bottom:1.5px solid var(--rose-soft);}
   .ctable a:hover{border-color:var(--rose);}
 
+  /* projects */
+  .proj h3{font-size:17px; font-weight:800; letter-spacing:-.01em; margin:0;}
+  .proj .stats{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;}
+  .proj .stat{padding:8px 12px; border-radius:12px; background:var(--surface-2);}
+  .proj .stat b{display:block; font-size:18px; font-weight:800; color:var(--c, var(--rose)); letter-spacing:-.02em;}
+  .proj .stat span{font-size:11.5px; color:var(--muted); font-weight:600;}
+  .proj p{margin:8px 0 0; font-size:13.5px; line-height:1.65; color:var(--ink-2);}
+  .proj .acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .proj .acts .btn{padding:8px 12px; font-size:12.5px;}
+
   /* ================= query view ================= */
   .qhero{display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:16px; padding:22px 24px; border-radius:var(--radius);
     background:linear-gradient(120deg, var(--rose-soft), var(--surface) 65%); border:1px solid var(--line);}
@@ -379,14 +389,14 @@
   /* ================= print: one-page resume ================= */
   #printResume{display:none;}
   @media print{
-    @page{size:A4; margin:14mm 15mm;}
+    @page{size:A4; margin:11mm 14mm;}
     html, body{background:#fff !important; color:#111 !important;}
     body > *:not(#printResume){display:none !important;}
-    #printResume{display:block; font-family:var(--sans); color:#111; font-size:10.5pt; line-height:1.45;}
+    #printResume{display:block; font-family:var(--sans); color:#111; font-size:9.6pt; line-height:1.38;}
     #printResume h1{font-size:22pt; margin:0; letter-spacing:-.01em;}
     #printResume .role{font-size:11pt; color:#444; margin:2px 0 6px;}
     #printResume .contact{font-size:9.5pt; color:#333; padding-bottom:8px; border-bottom:2px solid #C8496A; margin-bottom:10px;}
-    #printResume h2{font-size:10pt; letter-spacing:.12em; text-transform:uppercase; color:#555; margin:12px 0 5px; border-bottom:1px solid #ddd; padding-bottom:3px;}
+    #printResume h2{font-size:9.4pt; letter-spacing:.12em; text-transform:uppercase; color:#555; margin:9px 0 4px; border-bottom:1px solid #ddd; padding-bottom:3px;}
     #printResume ul{margin:4px 0 0; padding-left:16px;}
     #printResume li{margin-bottom:2px;}
     #printResume .row{display:flex; justify-content:space-between; gap:10px;}
@@ -416,6 +426,7 @@
       <button data-page="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Skills &amp; tools</button>
       <button data-page="experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Experience</button>
       <button data-page="education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>Education</button>
+      <button data-page="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/></svg>Projects</button>
       <button data-page="glance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>At a glance</button>
       <div class="nav-label">Explore</div>
       <button data-page="query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Query me<span class="new">SQL</span></button>
@@ -540,6 +551,11 @@
       </div>
     </section>
 
+    <!-- ---------- PROJECTS ---------- -->
+    <section class="page" id="page-projects" data-title="Projects" data-sub="Things I've built. All of them are live, and I'm still building on every one.">
+      <div class="grid" id="projectTiles"></div>
+    </section>
+
     <!-- ---------- AT A GLANCE ---------- -->
     <section class="page" id="page-glance" data-title="At a glance" data-sub="Everything a recruiter needs, on one screen.">
       <div class="glance" id="glance"></div>
@@ -645,6 +661,27 @@ const certs = [
   {badge:'2022', title:'Data Analysis using Excel, Tableau & Python', meta:'Alnitek Solutions', tools:['Tableau', 'Python (pandas)'], skills:[]},
 ];
 const languages = ['English', 'Hindi', 'Kannada', 'Basic Arabic'];
+const GH = 'https://github.com/Harshini-Mitra';
+const projects = [
+  {name:'Airbnb prices, mapped and modelled', short:'Airbnb price model', c:'--rose', span:'s12',
+   desc:"What actually drives the price of an Australian Airbnb? I cleaned about 69,000 active listings across 11 regions and trained a LightGBM model that cuts the baseline's error by about 25%, then used SHAP to show what matters most: bedrooms, neighbourhood and property type. The live site tells the story on a scroll-driven map and estimates a fair price in your browser.",
+   pdf:"LightGBM price model on about 69,000 Australian listings across 11 regions; cuts the baseline's error by about 25%, with SHAP explaining the price drivers, a scroll-driven map and an in-browser price estimator.",
+   stats:[['69k', 'listings modelled'], ['11', 'Australian regions'], ['−25%', 'error vs baseline'], ['0.79', 'R² (log price)']],
+   tools:['Python', 'pandas', 'LightGBM', 'SHAP', 'cross-validation', 'JavaScript'],
+   links:[['▶ Try it', 'https://harshini-mitra.github.io/Airbnb/', 1], ['Code on GitHub', GH + '/Airbnb']]},
+  {name:'My interactive resume', short:'Interactive resume', c:'--iris', span:'s6',
+   desc:"My resume rebuilt as things you can play with: this dashboard, a SQL database you can query, a game-mode character sheet, and an animated avatar with a chatbot I'm training from scratch in Python and NumPy.",
+   pdf:"This dashboard, a queryable SQLite version of my resume, a game-mode resume, and an animated avatar with an intent-classification chatbot I'm training from scratch in Python and NumPy.",
+   stats:[['99%+', 'chatbot accuracy (held out)'], ['12', 'SQL tables']],
+   tools:['JavaScript', 'Chart.js', 'SQLite', 'Python', 'NumPy', 'ML'],
+   links:[['💬 Chatbot', 'avatar-illustrated.html#chat', 1], ['🗄️ Query me', '#query'], ['🎮 Game mode', 'harshini_mitra_rpg.html'], ['Code on GitHub', GH + '/Resume']]},
+  {name:'Job Finder (resume ↔ job matcher)', short:'Job Finder', c:'--teal', span:'s6',
+   desc:"Paste or upload a resume and it ranks live job listings by how well they match. It picks out your skills from a dictionary of around 150 terms, pulls jobs from a free public job board API, and scores each one, all in your browser, so your resume never leaves your device.",
+   pdf:"Ranks live job listings from a public job board API against the skills found in a resume, entirely in the browser.",
+   stats:[['~150', 'skill and role terms'], ['0', 'data uploaded']],
+   tools:['JavaScript', 'REST API', 'keyword matching'],
+   links:[['▶ Try it', 'https://harshini-mitra.github.io/Job-Finder/', 1], ['Code on GitHub', GH + '/Job-Finder']]},
+];
 const contact = [
   {k:'Email', v:'harshini.g.official@gmail.com', href:'mailto:harshini.g.official@gmail.com'},
   {k:'Phone', v:'+61 431 363 849', href:'tel:+61431363849'},
@@ -809,6 +846,18 @@ function renderLists(){
     tr.addEventListener('click', pick);
     tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
   });
+}
+function renderProjects(){
+  $('#projectTiles').innerHTML = projects.map(pr => `<div class="tile proj ${pr.span}" style="--c:var(${pr.c})">
+    <div class="th" style="margin:0"><h3>${pr.name}</h3><span class="pill rose">in progress</span></div>
+    <div class="stats">${pr.stats.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+    <p>${pr.desc}</p>
+    <div class="tagrow">${pr.tools.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    <div class="acts">${pr.links.map(([l, h, primary]) => {
+      const ext = h.startsWith('http');
+      return h.startsWith('#') ? `<button type="button" class="btn" data-goto="${h.slice(1)}">${l}</button>`
+        : `<a class="btn${primary ? ' primary' : ''}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}>${l}</a>`; }).join('')}</div></div>`).join('');
+  $$('#projectTiles [data-goto]').forEach(b => b.addEventListener('click', () => go(b.dataset.goto)));
 }
 function renderStatic(){
   $('#langs').innerHTML = languages.map(l => `<span class="tag" style="font-size:13px; padding:7px 11px;">${l}</span>`).join('');
@@ -996,6 +1045,8 @@ function buildPrint(){
       <p><b>Programming:</b> JavaScript, C/C++, Java</p>
       <p><b>Business:</b> requirements translation, data quality, stakeholder communication</p>
     </div>
+    <h2>Projects</h2>
+    <ul>${projects.map(pr => `<li><b>${pr.name}</b> (in progress; ${pr.tools.slice(0, 4).join(', ')}): ${pr.pdf}</li>`).join('')}</ul>
     <h2>Education</h2>
     <div class="row"><b>Master of Data Science and Innovation · University of Technology Sydney</b><span class="muted">Feb 2026 — Nov 2027 (expected)</span></div>
     <div class="row"><b>Bachelor of Engineering, Computer Science · Sapthagiri College of Engineering, Bangalore</b><span class="muted">Aug 2019 — 2023</span></div>
@@ -1028,6 +1079,7 @@ CREATE TABLE certifications (name TEXT, issuer TEXT, year INTEGER);
 CREATE TABLE languages (language TEXT, level TEXT);
 CREATE TABLE strengths (strength TEXT);
 CREATE TABLE hobbies (hobby TEXT, note TEXT);
+CREATE TABLE projects (name TEXT, status TEXT, tools TEXT, url TEXT);
 ${insert('harshini', [['Harshini Mitra', 'Data & Analytics · Software Developer / Data Analyst', 'Sydney, NSW', 'Immediately · any day', 'Student visa · part-time',
   'Part-time tech support, data or BI role', 2.3, 'harshini.g.official@gmail.com']])}
 ${insert('roles', [[1, 'Software Developer / Data Analyst', 'Carvewing Solutions', '2023-09', '2025-12', 27, 'Paxia']])}
@@ -1039,6 +1091,7 @@ ${insert('education', [['Master of Data Science and Innovation', 'University of 
 ${insert('certifications', [['Machine Learning Using Python', 'ATS Learning Solutions', 2020], ['Data Analysis using Excel, Tableau & Python', 'Alnitek Solutions', 2022]])}
 ${insert('languages', [['English', 'Spoken'], ['Hindi', 'Spoken'], ['Kannada', 'Spoken'], ['Arabic', 'Basic']])}
 ${insert('strengths', [['Clear communication'], ['Handling multiple clients at once'], ['Translating business needs into requirements'], ['Learning new systems quickly']])}
+${insert('projects', projects.map(pr => [pr.short, 'in progress', pr.tools.join(', '), pr.links[pr.links.length - 1][1]]))}
 ${insert('hobbies', [['Valorant', 'favourite game'], ['Gaming', 'all kinds'], ['Swimming', ''], ['Badminton', ''], ['Reading', '']])}
 `;
 const HERO_SQL = `-- Most resumes are documents. Mine is a database.
@@ -1058,14 +1111,15 @@ const library = [
   {t:'Education & certs', sql:'SELECT degree AS name, institution AS issuer, year\nFROM education\nUNION ALL\nSELECT name, issuer, year FROM certifications\nORDER BY year DESC;'},
   {t:'Experience in years', sql:'SELECT company, months,\n       ROUND(months / 12.0, 1) AS years\nFROM roles;'},
   {t:'Languages', sql:'SELECT * FROM languages;'},
+  {t:'Her projects', sql:'SELECT name, tools, status\nFROM projects;'},
   {t:'After hours', sql:'SELECT * FROM hobbies;'},
 ];
-const TABLES = ['harshini', 'roles', 'highlights', 'tools', 'highlight_tools', 'skills', 'education', 'certifications', 'languages', 'strengths', 'hobbies'];
+const TABLES = ['harshini', 'roles', 'highlights', 'tools', 'highlight_tools', 'skills', 'education', 'certifications', 'languages', 'strengths', 'hobbies', 'projects'];
 let db = null, SQL = null, sqlReady = null, qChart = null, started = false;
 function loadDb(){ if (db) db.close(); db = new SQL.Database(); db.run(SEED_SQL); }
 function initSql(){
   if (!sqlReady) sqlReady = (typeof initSqlJs === 'function' ? initSqlJs({locateFile:f => 'assets/vendor/sqljs/' + f}) : Promise.reject(new Error('sql.js did not load')))
-    .then(s => { SQL = s; loadDb(); renderSchema(); setState('ok', 'SQLite ready · 11 tables'); })
+    .then(s => { SQL = s; loadDb(); renderSchema(); setState('ok', 'SQLite ready · 12 tables'); })
     .catch(e => setState('err', 'Could not start SQLite in this browser: ' + e.message));
   return sqlReady;
 }
@@ -1244,7 +1298,7 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() 
 /* =====================================================================
    INIT
    ===================================================================== */
-renderTimeline(); renderStatic(); render();
+renderTimeline(); renderStatic(); renderProjects(); render();
 // deep links: index.html#query, #skills, etc.
 const startPage = location.hash.slice(1);
 go($('#page-' + startPage) ? startPage : 'overview'); buildCharts(); countUp();
