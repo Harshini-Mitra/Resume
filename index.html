@@ -1302,6 +1302,7 @@ renderTimeline(); renderStatic(); renderProjects(); render();
 // deep links: index.html#query, #skills, etc.
 const startPage = location.hash.slice(1);
 go($('#page-' + startPage) ? startPage : 'overview'); buildCharts(); countUp();
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if ($('#page-' + h) && h !== current) go(h); });
 })();
 </script>
 <script src="chatbot/chat.js" data-theme="warm" defer></script>
