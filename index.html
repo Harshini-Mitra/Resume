@@ -1244,7 +1244,10 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() 
 /* =====================================================================
    INIT
    ===================================================================== */
-renderTimeline(); renderStatic(); render(); go('overview'); buildCharts(); countUp();
+renderTimeline(); renderStatic(); render();
+// deep links: index.html#query, #skills, etc.
+const startPage = location.hash.slice(1);
+go($('#page-' + startPage) ? startPage : 'overview'); buildCharts(); countUp();
 })();
 </script>
 <script src="chatbot/chat.js" data-theme="warm" defer></script>
