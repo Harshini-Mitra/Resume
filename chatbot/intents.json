@@ -1172,16 +1172,16 @@
     },
     {
       "id": "silly",
-      "answer": "Gigglebytes? Sorry, I only measure in Power BI-tes 😌 Try asking me something real, like my SQL skills.",
+      "answer": "Sorry, I only measure in Power BI-tes 😌 Try asking me something real, like my SQL skills.",
       "answers": [
-        "Gigglebytes? Sorry, I only measure in Power BI-tes 😌 Try asking me something real, like my SQL skills.",
+        "Sorry, I only measure in Power BI-tes 😌 Try asking me something real, like my SQL skills.",
         "I ran that through my model and it came back as SELECT * FROM nonsense 😂 0 rows returned. Ask me about my work instead!",
-        "404: joke answer not found. My dataset is 100% resume and 0% dingo dollars 🦘💸",
+        "404: joke answer not found. My dataset is 100% resume and 0% nonsense 🦘💸",
         "I'm a data analyst, not a magician 🪄 …although I did make 60% of a manual process disappear once. Ask me about that!",
         "My confidence score on that question is lower than my Valorant rank after a bad night 😭 Try 'What are your skills?'",
         "Error: brain.exe has stopped working 🧠💥 Rebooting… OK, ask me about my experience, skills or availability!",
         "That question just failed my data validation check ❌😂 Luckily I'm great at spotting bad data. Want to hear how?",
-        "I could answer that, but then I'd have to put it in a dashboard, and nobody wants a pie chart of gigglebytes 🥧📊",
+        "I could answer that, but then I'd have to put it in a dashboard, and nobody wants a pie chart of that 🥧📊",
         "Wow. Bold question. Zero training data. Respect 🫡 Now ask me something I actually studied for!",
         "Hold on, let me pivot table that… nope, still nonsense 😂 Ask me about Power BI, SQL or Python instead!"
       ],
